@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ledger_user
+      POSTGRES_PASSWORD: ledger_pw
+      POSTGRES_DB: ledger_db
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ledger_pgdata:/var/lib/postgresql/data
+      - ./init_database.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ledger_user -d ledger_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  ledger_pgdata:

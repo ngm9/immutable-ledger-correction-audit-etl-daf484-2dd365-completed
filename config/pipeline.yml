@@ -1,0 +1,21 @@
+run_label: nightly-ledger-load
+
+database:
+  host: localhost
+  port: 5432
+  dbname: ledger_db
+  user: ledger_user
+  password: ledger_pw
+
+paths:
+  incoming_dir: data/incoming
+  reference_file: data/incoming/reference_accounts.csv
+  transactions_file: data/incoming/transactions.csv
+  rejects_dir: data/rejects
+  export_dir: data/outgoing
+
+load:
+  batch_size: 100
+
+export:
+  balances_file: account_balances.csv

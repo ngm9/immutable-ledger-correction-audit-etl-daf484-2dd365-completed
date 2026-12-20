@@ -1,0 +1,6 @@
+account_id,legal_name,currency,status
+ACC-1001,Rivertown Community Bank,USD,active
+ACC-1002,Compañía Peñaranda S.A.,USD,active
+ACC-1003,O'Hara Lending Group,USD,active
+ACC-1004,Meridian Fintech LLC,USD,active
+ACC-1005,Blacklight Logistics Ltd,USD,suspended
